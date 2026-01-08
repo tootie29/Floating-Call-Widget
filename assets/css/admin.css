@@ -1,0 +1,50 @@
+.fcw-call-item {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.fcw-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.fcw-item-header h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.fcw-remove-item {
+    background: #dc3232;
+    color: #fff;
+    border-color: #dc3232;
+}
+
+.fcw-remove-item:hover {
+    background: #a00;
+    border-color: #a00;
+    color: #fff;
+}
+
+#fcw-add-item {
+    margin-top: 20px;
+}
+
+.fcw-color-picker {
+    width: 100px;
+}
+
+.fcw-wysiwyg-placeholder {
+    min-height: 100px;
+    border: 1px solid #ddd;
+    padding: 10px;
+    background: #f9f9f9;
+}
+
