@@ -23,6 +23,31 @@ function fcw_should_display_widget() {
     if (!$enable_widget) {
         return false;
     }
+
+    // Display scope: entire website or specific content IDs
+    $display_scope = isset($settings['display_scope']) ? $settings['display_scope'] : 'entire_website';
+    if ($display_scope === 'by_id') {
+        if (!is_singular()) {
+            return false;
+        }
+
+        $display_ids = array();
+
+        if (isset($settings['display_ids'])) {
+            if (is_array($settings['display_ids'])) {
+                $display_ids = array_filter(array_map('absint', $settings['display_ids']));
+            } else {
+                $raw_ids = preg_split('/[\s,]+/', (string) $settings['display_ids']);
+                $display_ids = array_filter(array_map('absint', $raw_ids));
+            }
+        }
+
+        $current_id = (int) get_queried_object_id();
+
+        if (empty($display_ids) || $current_id <= 0 || !in_array($current_id, $display_ids, true)) {
+            return false;
+        }
+    }
     
     // Get call items
     $call_items = isset($settings['call_items']) && is_array($settings['call_items']) ? $settings['call_items'] : array();

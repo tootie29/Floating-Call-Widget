@@ -37,6 +37,20 @@ function fcw_sanitize_settings($input) {
     $sanitized['position'] = isset($input['position']) && in_array($input['position'], array('left', 'right')) 
         ? sanitize_text_field($input['position']) 
         : 'right';
+
+    // Display scope
+    $sanitized['display_scope'] = isset($input['display_scope']) && in_array($input['display_scope'], array('entire_website', 'by_id'), true)
+        ? sanitize_text_field($input['display_scope'])
+        : 'entire_website';
+
+    // Display IDs (comma/space/new line separated)
+    $sanitized['display_ids'] = array();
+    if (isset($input['display_ids'])) {
+        $raw_ids = is_array($input['display_ids']) ? implode(',', $input['display_ids']) : $input['display_ids'];
+        $parsed_ids = preg_split('/[\s,]+/', (string) $raw_ids);
+        $parsed_ids = array_filter(array_map('absint', $parsed_ids));
+        $sanitized['display_ids'] = array_values(array_unique($parsed_ids));
+    }
     
     // Custom positioning
     $sanitized['custom_bottom'] = isset($input['custom_bottom']) ? sanitize_text_field($input['custom_bottom']) : '';
@@ -75,6 +89,9 @@ function fcw_settings_page() {
     $settings = get_option('fcw_settings', array());
     $enable_widget = isset($settings['enable_widget']) ? $settings['enable_widget'] : true;
     $position = isset($settings['position']) ? $settings['position'] : 'right';
+    $display_scope = isset($settings['display_scope']) ? $settings['display_scope'] : 'entire_website';
+    $display_ids = isset($settings['display_ids']) && is_array($settings['display_ids']) ? $settings['display_ids'] : array();
+    $display_ids_value = implode(', ', $display_ids);
     $custom_bottom = isset($settings['custom_bottom']) ? $settings['custom_bottom'] : '';
     $custom_left = isset($settings['custom_left']) ? $settings['custom_left'] : '';
     $custom_right = isset($settings['custom_right']) ? $settings['custom_right'] : '';
@@ -109,6 +126,36 @@ function fcw_settings_page() {
                             <option value="right" <?php selected($position, 'right'); ?>><?php _e('Bottom Right', 'floating-call-widget'); ?></option>
                             <option value="left" <?php selected($position, 'left'); ?>><?php _e('Bottom Left', 'floating-call-widget'); ?></option>
                         </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row">
+                        <label for="fcw_display_scope"><?php _e('Display Location', 'floating-call-widget'); ?></label>
+                    </th>
+                    <td>
+                        <select id="fcw_display_scope" name="fcw_settings[display_scope]">
+                            <option value="entire_website" <?php selected($display_scope, 'entire_website'); ?>><?php _e('Entire website', 'floating-call-widget'); ?></option>
+                            <option value="by_id" <?php selected($display_scope, 'by_id'); ?>><?php _e('By ID', 'floating-call-widget'); ?></option>
+                        </select>
+                        <p class="description"><?php _e('Choose where the floating button should be displayed.', 'floating-call-widget'); ?></p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row">
+                        <label for="fcw_display_ids"><?php _e('Post/Page/CPT IDs', 'floating-call-widget'); ?></label>
+                    </th>
+                    <td>
+                        <input
+                            type="text"
+                            id="fcw_display_ids"
+                            name="fcw_settings[display_ids]"
+                            value="<?php echo esc_attr($display_ids_value); ?>"
+                            class="regular-text"
+                            placeholder="<?php esc_attr_e('e.g., 12, 45, 78', 'floating-call-widget'); ?>"
+                        >
+                        <p class="description"><?php _e('Used only when "By ID" is selected. Enter one or more IDs separated by commas, spaces, or new lines.', 'floating-call-widget'); ?></p>
                     </td>
                 </tr>
                 

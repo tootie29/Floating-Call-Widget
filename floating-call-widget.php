@@ -34,6 +34,8 @@ function fcw_activate() {
     $default_options = array(
         'enable_widget' => true,
         'position' => 'right',
+        'display_scope' => 'entire_website',
+        'display_ids' => array(),
         'custom_bottom' => '',
         'custom_left' => '',
         'custom_right' => '',
